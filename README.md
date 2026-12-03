@@ -30,6 +30,11 @@ Raw CSVs ─► Cleaning ─► Label grouping (15 → 8) ─► Stratified 80/2
                                      ▼
    Evaluation on untouched test set (499,309 flows) → best model by macro-F1
 ```
+<img width="1920" height="1080" alt="Screenshot (22)" src="https://github.com/user-attachments/assets/f59ffcb4-5f6f-49ff-b416-9fb63d0f4bf3" />
+<img width="1920" height="1080" alt="Screenshot (15)" src="https://github.com/user-attachments/assets/3dbd8569-0260-43ae-96f7-b51b693711fe" />
+<img width="1920" height="1080" alt="Screenshot (18)" src="https://github.com/user-attachments/assets/ece7621f-2989-497b-af18-d007f18de771" />
+<img width="1920" height="1080" alt="Screenshot (20)" src="https://github.com/user-attachments/assets/63eb6af5-d7bb-4d56-8a3c-07aeca374575" />
+<img width="1920" height="1080" alt="Screenshot (21)" src="https://github.com/user-attachments/assets/4a68338a-29b9-498a-ad9a-4cb6c09753ba" />
 
 ## Algorithms
 | Group | Model | Framework / format |
