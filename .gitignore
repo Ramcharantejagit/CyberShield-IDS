@@ -1,0 +1,23 @@
+# Python environments
+venv/
+.venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Flask runtime files and database
+webapp/instance/
+
+# Original CIC-IDS2017 raw dataset
+data/raw/*
+!data/raw/.keep
+
+# OS files
+.DS_Store
+Thumbs.db

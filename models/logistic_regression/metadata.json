@@ -1,0 +1,52 @@
+{
+  "model_name": "Logistic Regression",
+  "group": "Existing",
+  "framework": "sklearn",
+  "model_file": "model.joblib",
+  "input_shape": "(n, n_features)",
+  "n_features": 48,
+  "classes": [
+    "BENIGN",
+    "Bot",
+    "BruteForce",
+    "DDoS",
+    "DoS",
+    "Infiltration",
+    "PortScan",
+    "WebAttack"
+  ],
+  "test_metrics": {
+    "Model": "Logistic Regression",
+    "Group": "Existing",
+    "Accuracy": 0.9844865604265094,
+    "Precision_macro": 0.6813196372245569,
+    "Recall_macro": 0.9311659630588403,
+    "F1_macro": 0.7196472415941144,
+    "Precision_weighted": 0.9929220250388918,
+    "Recall_weighted": 0.9844865604265094,
+    "F1_weighted": 0.9882758225410369,
+    "ROC_AUC_macro_ovr": 0.9992583767073739,
+    "Detection_Rate": 0.9977294651890544,
+    "False_Alarm_Rate": 0.01802286710096619,
+    "Train_time_s": 57.43504095077515,
+    "Inference_time_s": 0.09679198265075684
+  },
+  "params": {
+    "C": "1.0",
+    "class_weight": "None",
+    "dual": "False",
+    "fit_intercept": "True",
+    "intercept_scaling": "1",
+    "l1_ratio": "0.0",
+    "max_iter": "300",
+    "n_jobs": "None",
+    "penalty": "deprecated",
+    "random_state": "42",
+    "solver": "lbfgs",
+    "tol": "0.0001",
+    "verbose": "0",
+    "warm_start": "False"
+  },
+  "selection_metric": "F1_macro (test)",
+  "random_seed": 42
+}

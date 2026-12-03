@@ -1,0 +1,8 @@
+{% for action, cls, label in [("approve", "btn-outline-success", "Approve"), ("reject", "btn-outline-warning", "Reject"), ("delete", "btn-outline-danger", "Delete")] %}
+  {% if not (action == 'approve' and u.status == 'APPROVED') and not (action == 'reject' and u.status == 'REJECTED') %}
+  <form method="post" action="{{ url_for('admin_user_action', user_id=u.id, action=action) }}" class="d-inline"
+        {% if action == 'delete' %}onsubmit="return confirm('Delete {{ u.email }} and all their records?');"{% endif %}>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button class="btn btn-sm {{ cls }}">{{ label }}</button></form>
+  {% endif %}
+{% endfor %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Approval pending{% endblock %}
+{% block content %}
+<div class="card auth-card text-center"><div class="card-body p-4">
+  <span class="icon-pill mb-3" style="background:#fff4d6;color:#8a5a00"><i class="bi bi-hourglass-split"></i></span>
+  <h1 class="h4 fw-semibold">{{ 'Registration received' if just_registered else 'Approval pending' }}</h1>
+  <p class="mb-1">Thank you, {{ name }}. Your account status is <span class="badge badge-status-PENDING">PENDING</span>.</p>
+  <p class="small text-secondary">An administrator must approve your account before you can access the dashboard. Please try logging in again later.</p>
+  <a class="btn btn-outline-secondary btn-sm" href="{{ url_for('home') }}">Back to home</a>
+</div></div>
+{% endblock %}

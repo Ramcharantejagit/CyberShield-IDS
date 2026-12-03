@@ -1,0 +1,40 @@
+{
+  "model_name": "Naive Bayes",
+  "group": "Existing",
+  "framework": "sklearn",
+  "model_file": "model.joblib",
+  "input_shape": "(n, n_features)",
+  "n_features": 48,
+  "classes": [
+    "BENIGN",
+    "Bot",
+    "BruteForce",
+    "DDoS",
+    "DoS",
+    "Infiltration",
+    "PortScan",
+    "WebAttack"
+  ],
+  "test_metrics": {
+    "Model": "Naive Bayes",
+    "Group": "Existing",
+    "Accuracy": 0.3892699711000603,
+    "Precision_macro": 0.5740059853017927,
+    "Recall_macro": 0.8366340026004342,
+    "F1_macro": 0.5436631433550951,
+    "Precision_weighted": 0.957212670192102,
+    "Recall_weighted": 0.3892699711000603,
+    "F1_weighted": 0.5157645355262694,
+    "ROC_AUC_macro_ovr": 0.9670666226816875,
+    "Detection_Rate": 0.9875179407543352,
+    "False_Alarm_Rate": 0.7026190723304216,
+    "Train_time_s": 0.4399089813232422,
+    "Inference_time_s": 0.7002034187316895
+  },
+  "params": {
+    "priors": "None",
+    "var_smoothing": "1e-09"
+  },
+  "selection_metric": "F1_macro (test)",
+  "random_seed": 42
+}

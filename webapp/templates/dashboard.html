@@ -1,0 +1,47 @@
+{% extends "base.html" %}{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-end mb-3 gap-2">
+  <div><h1 class="h4 fw-semibold mb-0">Welcome, {{ current_user.name }}</h1>
+    <span class="small text-secondary">Your intrusion-detection activity</span></div>
+  <div class="d-flex gap-2"><a class="btn btn-accent btn-sm" href="{{ url_for('analyze') }}"><i class="bi bi-activity me-1"></i>Analyze a flow</a>
+    <a class="btn btn-outline-primary btn-sm" href="{{ url_for('batch') }}"><i class="bi bi-upload me-1"></i>Batch scan</a></div>
+</div>
+<div class="row g-3 mb-3">
+  {% for icon, label, value in [("bi-journal-check", "Analyses run", "{:,}".format(stats.analyses)), ("bi-diagram-3", "Flows analysed", "{:,}".format(stats.flows)),
+                                ("bi-exclamation-octagon", "Attacks detected", "{:,}".format(stats.attacks)), ("bi-percent", "Attack share", "%.2f%%"|format(stats.attack_share*100))] %}
+  <div class="col-6 col-lg-3"><div class="card stat h-100 d-flex flex-row align-items-center gap-3">
+    <span class="icon-pill"><i class="bi {{ icon }}"></i></span>
+    <div><div class="label">{{ label }}</div><div class="value">{{ value }}</div></div></div></div>
+  {% endfor %}
+</div>
+<div class="row g-3">
+  <div class="col-lg-7"><div class="card h-100"><div class="card-header">Detected categories across your analyses (flows)</div>
+    <div class="card-body">{% if stats.flows %}<div class="chart-box"><canvas id="catChart"></canvas></div>
+      {% else %}<p class="text-secondary small mb-0">No analyses yet. Run a <a href="{{ url_for('analyze') }}">single-flow analysis</a> or a <a href="{{ url_for('batch') }}">batch scan</a>.</p>{% endif %}</div></div></div>
+  <div class="col-lg-5"><div class="card h-100"><div class="card-header">Analyses per day</div>
+    <div class="card-body">{% if stats.analyses %}<div class="chart-box"><canvas id="dayChart"></canvas></div>
+      {% else %}<p class="text-secondary small mb-0">Your activity will appear here.</p>{% endif %}</div></div></div>
+  <div class="col-lg-7"><div class="card h-100"><div class="card-header d-flex justify-content-between">Recent analyses
+      <a class="small" href="{{ url_for('history') }}">View all</a></div>
+    <div class="table-responsive"><table class="table table-sm table-hover mb-0">
+      <thead><tr><th>Time (UTC)</th><th>Type</th><th class="text-end">Flows</th><th class="text-end">Attacks</th><th>Top category</th></tr></thead>
+      <tbody>{% for r in recent %}
+        <tr><td><a href="{{ url_for('history_detail', analysis_id=r.id) }}">{{ r.created_at }}</a></td><td>{{ r.mode|capitalize }}</td>
+          <td class="text-end">{{ "{:,}".format(r.n_flows) }}</td><td class="text-end">{{ "{:,}".format(r.n_attacks) }}</td><td>{{ r.top_category }}</td></tr>
+      {% else %}<tr><td colspan="5" class="text-secondary small">No records yet.</td></tr>{% endfor %}</tbody></table></div></div></div>
+  <div class="col-lg-5"><div class="card h-100"><div class="card-header">Detection model</div><div class="card-body">
+    <div class="fs-5 fw-semibold">{{ best.Model }} <span class="badge text-bg-light">{{ best.Group }} system</span></div>
+    <dl class="row small mt-3 mb-0">
+      <dt class="col-7">Test accuracy</dt><dd class="col-5 text-end">{{ '%.4f'|format(best.Accuracy) }}</dd>
+      <dt class="col-7">Macro F1</dt><dd class="col-5 text-end">{{ '%.4f'|format(best.F1_macro) }}</dd>
+      <dt class="col-7">Macro ROC-AUC</dt><dd class="col-5 text-end">{{ '%.4f'|format(best.ROC_AUC_macro_ovr) }}</dd>
+      <dt class="col-7">Attack detection rate</dt><dd class="col-5 text-end">{{ '%.4f'|format(best.Detection_Rate) }}</dd>
+      <dt class="col-7">False-alarm rate</dt><dd class="col-5 text-end">{{ '%.4f'|format(best.False_Alarm_Rate) }}</dd>
+    </dl><a class="small" href="{{ url_for('model_performance') }}">Full model comparison →</a></div></div></div>
+</div>
+{% endblock %}
+{% block scripts %}<script>
+const cats = {{ cats|tojson }}, tl = {{ timeline|tojson }};
+countChart("catChart", cats);
+timeline("dayChart", tl.labels, tl.values);
+</script>{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}{% block title %}Model Performance{% endblock %}
+{% block content %}
+<h1 class="h4 fw-semibold">Model performance</h1>
+<p class="small text-secondary">All numbers are real test-set results (499,309 held-out flows) from the training notebook. <strong>{{ best_name }}</strong> was selected by macro-F1 and is the model used in this app.</p>
+<div class="row g-3">
+  <div class="col-lg-6"><div class="card h-100"><div class="card-header">Macro F1 by model</div>
+    <div class="card-body"><div class="chart-box" style="height:320px"><canvas id="f1Chart"></canvas></div>
+    <div class="small mt-2"><span class="badge" style="background:#2a78d6">Existing (paper)</span> <span class="badge" style="background:#eb6834">Advanced (proposed)</span></div></div></div></div>
+  <div class="col-lg-6"><div class="card h-100"><div class="card-header">{{ best_name }} — F1 per category</div>
+    <div class="card-body"><div class="chart-box" style="height:320px"><canvas id="pcChart"></canvas></div></div></div></div>
+  <div class="col-12"><div class="card"><div class="card-header">Full comparison</div>
+    <div class="table-responsive"><table class="table table-sm table-hover mb-0">
+      <thead><tr><th>Model</th><th>Group</th><th class="text-end">Accuracy</th><th class="text-end">Precision (macro)</th><th class="text-end">Recall (macro)</th>
+        <th class="text-end">F1 (macro)</th><th class="text-end">F1 (weighted)</th><th class="text-end">ROC-AUC</th><th class="text-end">Detection rate</th><th class="text-end">False-alarm rate</th></tr></thead>
+      <tbody>{% for m in comparison %}<tr {% if m.Model == best_name %}class="table-primary"{% endif %}>
+        <td>{{ m.Model }}</td><td>{{ m.Group }}</td>
+        {% for k in ['Accuracy','Precision_macro','Recall_macro','F1_macro','F1_weighted','ROC_AUC_macro_ovr','Detection_Rate','False_Alarm_Rate'] %}
+        <td class="text-end">{{ '%.4f'|format(m[k]) }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div></div></div>
+  <div class="col-lg-6"><div class="card h-100"><div class="card-header">Confusion matrix (test set)</div>
+    <div class="card-body"><img class="img-fluid" src="{{ url_for('evaluation_image', key='confusion') }}" alt="Confusion matrix of the best model"></div></div></div>
+  <div class="col-lg-6"><div class="card h-100"><div class="card-header">Most important features</div>
+    <div class="card-body"><img class="img-fluid" src="{{ url_for('evaluation_image', key='importance') }}" alt="Feature importance of the best model"></div></div></div>
+</div>
+{% endblock %}
+{% block scripts %}<script>
+const cmp = {{ comparison|tojson }}, pc = {{ per_class|tojson }};
+const sorted = [...cmp].sort((a, b) => b.F1_macro - a.F1_macro);
+hbar("f1Chart", sorted.map(m => m.Model), sorted.map(m => m.F1_macro),
+     { max: 1, colors: sorted.map(m => m.Group === "Existing" ? "#2a78d6" : "#eb6834"), fmt: v => v.toFixed(4) });
+hbar("pcChart", Object.keys(pc), Object.values(pc), { max: 1, fmt: v => v.toFixed(4) });
+</script>{% endblock %}

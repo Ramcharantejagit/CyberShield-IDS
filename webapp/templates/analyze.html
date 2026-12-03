@@ -1,0 +1,42 @@
+{% extends "base.html" %}{% block title %}Analyze Flow{% endblock %}
+{% block content %}
+<h1 class="h4 fw-semibold">Analyze a network flow</h1>
+<p class="small text-secondary">Enter the 48 CICFlowMeter features the model uses. To start from a real flow, pick one of the held-out CIC-IDS2017 test flows below and edit its values if you like.</p>
+{% if result %}
+<div class="row g-3 mb-3">
+  <div class="col-lg-5"><div class="verdict {{ 'attack' if result.is_attack else 'benign' }} h-100">
+    <div class="small text-uppercase opacity-75">{{ 'Attack detected' if result.is_attack else 'Normal traffic' }}</div>
+    <div class="display-6 fw-semibold">{{ result.category }}</div>
+    <div>Confidence {{ '%.2f'|format(result.confidence*100) }}%</div>
+    <a class="btn btn-sm btn-light mt-3" href="{{ url_for('history_detail', analysis_id=result.id) }}">Saved as record #{{ result.id }}</a></div></div>
+  <div class="col-lg-7"><div class="card h-100"><div class="card-header">Class probabilities ({{ model_meta.model_name }})</div>
+    <div class="card-body"><div class="chart-box" style="height:240px"><canvas id="probChart"></canvas></div></div></div></div>
+</div>
+{% endif %}
+<form method="post" class="card">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="card-header d-flex flex-wrap gap-2 align-items-center">
+    <label class="small mb-0" for="preset">Load a real test flow:</label>
+    <select class="form-select form-select-sm w-auto" id="preset" name="preset">
+      <option value="">— keep current values —</option>
+      {% for p in presets %}<option value="{{ p.id }}" {% if request.form.get('preset') == p.id|string %}selected{% endif %}>{{ p.label }}</option>{% endfor %}
+    </select>
+    <button class="btn btn-accent btn-sm ms-auto"><i class="bi bi-play-fill me-1"></i>Predict</button>
+  </div>
+  <div class="card-body feature-grid"><div class="row g-2">
+    {% for f in model_features %}
+    <div class="col-6 col-md-4 col-lg-3"><label for="f{{ loop.index }}">{{ f }}</label>
+      <input class="form-control form-control-sm" id="f{{ loop.index }}" name="{{ f }}" value="{{ values.get(f, '') }}" inputmode="decimal" required></div>
+    {% endfor %}
+  </div></div>
+</form>
+{% endblock %}
+{% block scripts %}<script>
+const presets = {{ presets|tojson }};
+document.getElementById("preset").addEventListener("change", e => {
+  const p = presets.find(x => String(x.id) === e.target.value); if (!p) return;
+  for (const [k, v] of Object.entries(p.values)) { const el = document.querySelector(`[name="${CSS.escape(k)}"]`); if (el) el.value = v; }
+});
+{% if result %}const probs = {{ result.probabilities|tojson }};
+hbar("probChart", Object.keys(probs), Object.values(probs), { max: 1, fmt: v => (v*100).toFixed(2) + "%" });{% endif %}
+</script>{% endblock %}

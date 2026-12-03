@@ -1,0 +1,42 @@
+{% extends "base.html" %}{% block title %}Home{% endblock %}
+{% block content %}
+<section class="hero p-4 p-md-5 mb-4">
+  <div class="row align-items-center g-4">
+    <div class="col-lg-7">
+      <span class="badge bg-light text-dark mb-3">IEEE project · CIC-IDS2017</span>
+      <h1 class="display-6 fw-semibold">AI-driven detection of cyber attacks on personal data</h1>
+      <p class="lead mt-3">CyberShield classifies network flows as benign traffic or one of seven attack types — DoS, DDoS, PortScan,
+        brute-force, web attacks, botnet and infiltration — using a {{ best.Model }} model trained on 2.5 million real flows.</p>
+      <div class="d-flex flex-wrap gap-2 mt-4">
+        {% if current_user and current_user.status == 'APPROVED' %}
+          <a class="btn btn-light btn-lg" href="{{ url_for('admin_dashboard' if current_user.role == 'admin' else 'dashboard') }}">Open dashboard</a>
+        {% else %}
+          <a class="btn btn-light btn-lg" href="{{ url_for('register') }}">Create an account</a>
+          <a class="btn btn-outline-light btn-lg" href="{{ url_for('login') }}">User login</a>
+        {% endif %}
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div class="row g-3">
+        {% for label, value in [("Test accuracy", "%.2f%%"|format(best.Accuracy*100)), ("Macro F1", "%.4f"|format(best.F1_macro)),
+                                ("Attack detection rate", "%.2f%%"|format(best.Detection_Rate*100)), ("False-alarm rate", "%.2f%%"|format(best.False_Alarm_Rate*100))] %}
+        <div class="col-6"><div class="bg-white text-dark rounded-3 p-3 h-100">
+          <div class="small text-secondary">{{ label }}</div><div class="fs-4 fw-semibold">{{ value }}</div></div></div>
+        {% endfor %}
+      </div>
+      <p class="small mt-2 mb-0 text-white-50">Measured on 499,309 held-out CIC-IDS2017 flows.</p>
+    </div>
+  </div>
+</section>
+<div class="row g-3">
+  {% for icon, title, text in [
+    ("bi-activity", "Single-flow analysis", "Enter the 48 CICFlowMeter features of a flow and get the attack category with class probabilities."),
+    ("bi-file-earmark-spreadsheet", "Batch CSV scanning", "Upload a CICFlowMeter / CIC-IDS2017 CSV and scan thousands of flows at once; labelled files are scored for accuracy."),
+    ("bi-bar-chart-line", "Model transparency", "Compare all " ~ n_models ~ " trained models — 5 from the paper's existing system and 4 advanced models."),
+    ("bi-clock-history", "Personal history", "Every analysis is stored with a timestamp and downloadable results; only you and the admin can see it.")] %}
+  <div class="col-md-6 col-lg-3"><div class="card h-100 p-3">
+    <span class="icon-pill mb-3"><i class="bi {{ icon }}"></i></span>
+    <h2 class="h6 fw-semibold">{{ title }}</h2><p class="small text-secondary mb-0">{{ text }}</p></div></div>
+  {% endfor %}
+</div>
+{% endblock %}

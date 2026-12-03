@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% block title %}Register{% endblock %}
+{% block content %}
+<div class="card auth-card"><div class="card-body p-4">
+  <h1 class="h4 fw-semibold mb-1">Create an account</h1>
+  <p class="small text-secondary">New accounts must be approved by an administrator before they can be used.</p>
+  <form method="post" novalidate>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="mb-3"><label class="form-label" for="name">Full name</label>
+      <input class="form-control" id="name" name="name" value="{{ name or '' }}" required maxlength="80" autocomplete="name"></div>
+    <div class="mb-3"><label class="form-label" for="email">Email</label>
+      <input class="form-control" id="email" type="email" name="email" value="{{ email or '' }}" required maxlength="120" autocomplete="email"></div>
+    <div class="mb-3"><label class="form-label" for="password">Password</label>
+      <input class="form-control" id="password" type="password" name="password" required minlength="8" autocomplete="new-password">
+      <div class="form-text">At least 8 characters, with at least one letter and one digit.</div></div>
+    <div class="mb-3"><label class="form-label" for="confirm">Confirm password</label>
+      <input class="form-control" id="confirm" type="password" name="confirm" required autocomplete="new-password"></div>
+    <button class="btn btn-accent w-100">Register</button>
+  </form>
+  <p class="small text-center mt-3 mb-0">Already registered? <a href="{{ url_for('login') }}">Log in</a></p>
+</div></div>
+{% endblock %}

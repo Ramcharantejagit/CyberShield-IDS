@@ -1,0 +1,36 @@
+{% extends "base.html" %}{% block title %}Admin Overview{% endblock %}
+{% block content %}
+<h1 class="h4 fw-semibold mb-3">Administrator overview</h1>
+<div class="row g-3 mb-3">
+  {% for icon, label, value, link in [
+    ("bi-people", "Registered users", stats.users, url_for('admin_users')),
+    ("bi-hourglass-split", "Pending approval", stats.pending, url_for('admin_users', status='PENDING')),
+    ("bi-journal-check", "Analyses (all users)", "{:,}".format(stats.analyses), url_for('admin_records')),
+    ("bi-exclamation-octagon", "Attacks detected (of {:,} flows)".format(stats.flows), "{:,}".format(stats.attacks), url_for('admin_records'))] %}
+  <div class="col-6 col-lg-3"><a class="text-decoration-none text-reset" href="{{ link }}"><div class="card stat h-100 d-flex flex-row align-items-center gap-3">
+    <span class="icon-pill"><i class="bi {{ icon }}"></i></span><div><div class="label">{{ label }}</div><div class="value">{{ value }}</div></div></div></a></div>
+  {% endfor %}
+</div>
+<div class="row g-3">
+  <div class="col-lg-6"><div class="card h-100"><div class="card-header d-flex justify-content-between">Pending registrations
+      <span class="small text-secondary">approved {{ stats.approved }} · rejected {{ stats.rejected }}</span></div>
+    <div class="table-responsive"><table class="table table-sm mb-0 align-middle"><tbody>
+      {% for u in pending %}<tr><td>{{ u.name }}<div class="small text-secondary">{{ u.email }} · {{ u.created_at }}</div></td>
+        <td class="text-end text-nowrap">{% include "_user_actions.html" %}</td></tr>
+      {% else %}<tr><td class="small text-secondary p-3">No pending registrations.</td></tr>{% endfor %}
+    </tbody></table></div></div></div>
+  <div class="col-lg-6"><div class="card h-100"><div class="card-header">Detected categories across all analyses (flows)</div>
+    <div class="card-body">{% if stats.flows %}<div class="chart-box"><canvas id="catChart"></canvas></div>{% else %}<p class="small text-secondary mb-0">No analyses yet.</p>{% endif %}</div></div></div>
+  <div class="col-lg-6"><div class="card h-100"><div class="card-header">Analyses per day (all users)</div>
+    <div class="card-body">{% if stats.analyses %}<div class="chart-box"><canvas id="dayChart"></canvas></div>{% else %}<p class="small text-secondary mb-0">No analyses yet.</p>{% endif %}</div></div></div>
+  <div class="col-lg-6"><div class="card h-100"><div class="card-header d-flex justify-content-between">Latest activity <a class="small" href="{{ url_for('admin_activity') }}">View all</a></div>
+    <div class="table-responsive"><table class="table table-sm mb-0"><tbody>
+      {% for e in activity %}<tr><td class="small text-nowrap">{{ e.created_at }}</td><td class="small">{{ e.actor }}</td><td><span class="badge text-bg-light">{{ e.action }}</span></td></tr>
+      {% else %}<tr><td class="small text-secondary p-3">No activity.</td></tr>{% endfor %}</tbody></table></div></div></div>
+</div>
+{% endblock %}
+{% block scripts %}<script>
+const cats = {{ cats|tojson }}, tl = {{ timeline|tojson }};
+countChart("catChart", cats);
+timeline("dayChart", tl.labels, tl.values);
+</script>{% endblock %}

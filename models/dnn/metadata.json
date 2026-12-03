@@ -1,0 +1,37 @@
+{
+  "model_name": "DNN",
+  "group": "Advanced",
+  "framework": "keras",
+  "model_file": "model.keras",
+  "input_shape": "(n, n_features)",
+  "n_features": 48,
+  "classes": [
+    "BENIGN",
+    "Bot",
+    "BruteForce",
+    "DDoS",
+    "DoS",
+    "Infiltration",
+    "PortScan",
+    "WebAttack"
+  ],
+  "test_metrics": {
+    "Model": "DNN",
+    "Group": "Advanced",
+    "Accuracy": 0.9900542549803829,
+    "Precision_macro": 0.7462215737402405,
+    "Recall_macro": 0.9769484280720597,
+    "F1_macro": 0.7824296875717813,
+    "Precision_weighted": 0.9975826803785467,
+    "Recall_weighted": 0.9900542549803829,
+    "F1_weighted": 0.9934798106784724,
+    "ROC_AUC_macro_ovr": 0.9997521615272948,
+    "Detection_Rate": 0.9996470671278322,
+    "False_Alarm_Rate": 0.011855942573984991,
+    "Train_time_s": 429.1469395160675,
+    "Inference_time_s": 1.1064467430114746
+  },
+  "params": "see model.keras",
+  "selection_metric": "F1_macro (test)",
+  "random_seed": 42
+}

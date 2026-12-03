@@ -1,0 +1,20 @@
+{
+  "best_model": "LightGBM",
+  "source_folder": "lightgbm",
+  "metrics": {
+    "Model": "LightGBM",
+    "Group": "Advanced",
+    "Accuracy": 0.9992689897438259,
+    "Precision_macro": 0.9551242349278956,
+    "Recall_macro": 0.9618974744187059,
+    "F1_macro": 0.9515915534809481,
+    "Precision_weighted": 0.9993960321479256,
+    "Recall_weighted": 0.9992689897438259,
+    "F1_weighted": 0.9993072748292009,
+    "ROC_AUC_macro_ovr": 0.9999768952693109,
+    "Detection_Rate": 0.9997294181313381,
+    "False_Alarm_Rate": 0.0007989244690531417,
+    "Train_time_s": 79.48840165138245,
+    "Inference_time_s": 22.921364307403564
+  }
+}

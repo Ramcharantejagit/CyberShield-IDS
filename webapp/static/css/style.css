@@ -1,0 +1,31 @@
+:root {
+  --ink: #0b1b2b; --ink-2: #52514e; --surface: #f5f7fa; --card: #ffffff;
+  --nav: #0b1f33; --accent: #2a78d6; --attack: #e34948; --benign: #1baf7a; --border: #e3e7ec;
+}
+body { background: var(--surface); color: var(--ink); }
+.app-nav { background: var(--nav); }
+.app-nav .nav-link.active { color: #fff; border-bottom: 2px solid var(--accent); }
+.btn-accent { background: var(--accent); color: #fff; border: 0; }
+.btn-accent:hover { background: #1f63b5; color: #fff; }
+.app-footer { background: #fff; border-top: 1px solid var(--border); color: var(--ink-2); }
+.card { border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 1px 2px rgba(16,24,40,.04); }
+.card-header { background: transparent; border-bottom: 1px solid var(--border); font-weight: 600; }
+.hero { background: linear-gradient(135deg, #0b1f33 0%, #12395f 60%, #1d5a96 100%); color: #fff; border-radius: 16px; }
+.hero .lead { color: #d6e4f3; }
+.stat { padding: 1rem 1.25rem; }
+.stat .label { color: var(--ink-2); font-size: .85rem; }
+.stat .value { font-size: 1.75rem; font-weight: 600; line-height: 1.2; }
+.icon-pill { width: 42px; height: 42px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center;
+             background: #e8f1fc; color: var(--accent); font-size: 1.25rem; }
+.badge-status-PENDING { background: #fff4d6; color: #8a5a00; }
+.badge-status-APPROVED { background: #dcf5ea; color: #0d6b47; }
+.badge-status-REJECTED { background: #fde4e4; color: #a32121; }
+.verdict { border-radius: 12px; padding: 1.25rem; color: #fff; }
+.verdict.attack { background: var(--attack); }
+.verdict.benign { background: var(--benign); }
+.auth-card { max-width: 440px; margin: 2rem auto; }
+.feature-grid label { font-size: .78rem; color: var(--ink-2); margin-bottom: 2px; }
+.feature-grid input { font-size: .85rem; }
+.table-sm td, .table-sm th { font-size: .85rem; white-space: nowrap; }
+.chart-box { position: relative; height: 280px; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .82rem; }

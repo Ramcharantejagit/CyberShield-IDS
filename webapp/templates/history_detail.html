@@ -1,0 +1,43 @@
+{% extends "base.html" %}{% block title %}Record #{{ a.id }}{% endblock %}
+{% block content %}
+{% set admin = current_user.role == 'admin' %}
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+  <div><a class="small" href="{{ url_for('admin_records' if admin else 'history') }}">← Back</a>
+    <h1 class="h4 fw-semibold mb-0">Analysis #{{ a.id }} <span class="badge text-bg-light">{{ a.mode|capitalize }}</span></h1>
+    <span class="small text-secondary">{{ a.created_at }} UTC · {{ a.source }}{% if admin %} · by {{ a.user_name }} ({{ a.user_email }}){% endif %}</span></div>
+  <a class="btn btn-sm btn-accent" href="{{ url_for('admin_record_download' if admin else 'history_download', analysis_id=a.id) }}"><i class="bi bi-download me-1"></i>Download results CSV</a>
+</div>
+<div class="row g-3 mb-3">
+  {% for label, value in [("Flows", "{:,}".format(a.n_flows)), ("Attacks detected", "{:,}".format(a.n_attacks)),
+                          ("Attack share", "%.2f%%"|format(100*a.n_attacks/a.n_flows)),
+                          ("Accuracy vs labels" if a.accuracy is not none else ("Confidence" if a.mode == 'single' else "Mean confidence"),
+                           "%.2f%%"|format(100*(a.accuracy if a.accuracy is not none else a.confidence)))] %}
+  <div class="col-6 col-lg-3"><div class="card stat h-100"><div class="label">{{ label }}</div><div class="value">{{ value }}</div></div></div>
+  {% endfor %}
+</div>
+<div class="row g-3 mb-3">
+  <div class="col-lg-{{ '6' if summary.truth_counts else '12' }}"><div class="card h-100">
+    <div class="card-header">{{ 'Class probabilities' if summary.probabilities else 'Predicted categories (flows)' }}</div>
+    <div class="card-body"><div class="chart-box"><canvas id="predChart"></canvas></div></div></div></div>
+  {% if summary.truth_counts %}
+  <div class="col-lg-6"><div class="card h-100"><div class="card-header">Actual categories in the file (flows)</div>
+    <div class="card-body"><div class="chart-box"><canvas id="truthChart"></canvas></div></div></div></div>
+  {% endif %}
+</div>
+<div class="card"><div class="card-header">Per-flow results {% if a.n_flows > preview|length %}(first {{ preview|length }} of {{ "{:,}".format(a.n_flows) }} — download for all){% endif %}</div>
+  <div class="table-responsive" style="max-height:480px"><table class="table table-sm table-striped mb-0">
+    <thead class="sticky-top bg-white"><tr>{% for c in columns %}<th>{{ c }}</th>{% endfor %}</tr></thead>
+    <tbody>{% for r in preview %}<tr>{% for c in columns %}
+      {% set v = r[c] %}
+      <td class="{{ 'text-danger fw-semibold' if c == 'Predicted_Category' and v != 'BENIGN' }}">{{ '%.4f'|format(v) if v is float else v }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+  </table></div></div>
+{% endblock %}
+{% block scripts %}<script>
+const s = {{ summary|tojson }}, classes = {{ classes|tojson }};
+if (s.probabilities) {
+  hbar("predChart", classes, classes.map(c => s.probabilities[c] || 0), { max: 1, fmt: v => (v*100).toFixed(2) + "%" });
+} else {
+  countChart("predChart", s.counts, classes);
+}
+if (s.truth_counts) countChart("truthChart", s.truth_counts, classes);
+</script>{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}Admin Login{% endblock %}
+{% block content %}
+<div class="card auth-card"><div class="card-body p-4">
+  <h1 class="h4 fw-semibold mb-3"><i class="bi bi-shield-lock me-2"></i>Administrator login</h1>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="mb-3"><label class="form-label" for="username">Username</label>
+      <input class="form-control" id="username" name="username" value="{{ username or '' }}" required autocomplete="username"></div>
+    <div class="mb-3"><label class="form-label" for="password">Password</label>
+      <input class="form-control" id="password" type="password" name="password" required autocomplete="current-password"></div>
+    <button class="btn btn-dark w-100">Log in as admin</button>
+  </form>
+</div></div>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}{% block title %}Profile{% endblock %}
+{% block content %}
+<h1 class="h4 fw-semibold mb-3">My profile</h1>
+<div class="row g-3">
+  <div class="col-lg-4"><div class="card h-100"><div class="card-body">
+    <dl class="small mb-0">
+      <dt>Email</dt><dd>{{ current_user.email }}</dd>
+      <dt>Status</dt><dd><span class="badge badge-status-{{ current_user.status }}">{{ current_user.status }}</span></dd>
+      <dt>Member since (UTC)</dt><dd>{{ current_user.created_at }}</dd>
+      <dt>Approved (UTC)</dt><dd>{{ current_user.reviewed_at or '—' }}</dd>
+      <dt>Analyses / flows analysed</dt><dd>{{ n_analyses }} / {{ "{:,}".format(n_flows) }}</dd>
+    </dl></div></div></div>
+  <div class="col-lg-4"><div class="card h-100"><div class="card-header">Update name</div><div class="card-body">
+    <form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="update_name">
+      <label class="form-label" for="name">Full name</label>
+      <input class="form-control" id="name" name="name" value="{{ current_user.name }}" required maxlength="80">
+      <button class="btn btn-accent btn-sm mt-3">Save</button></form></div></div></div>
+  <div class="col-lg-4"><div class="card h-100"><div class="card-header">Change password</div><div class="card-body">
+    <form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="change_password">
+      <input class="form-control mb-2" type="password" name="current" placeholder="Current password" required autocomplete="current-password" aria-label="Current password">
+      <input class="form-control mb-2" type="password" name="new" placeholder="New password" required autocomplete="new-password" aria-label="New password">
+      <input class="form-control" type="password" name="confirm" placeholder="Confirm new password" required autocomplete="new-password" aria-label="Confirm new password">
+      <button class="btn btn-accent btn-sm mt-3">Change password</button></form></div></div></div>
+</div>
+{% endblock %}

@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}{{ code }} {{ name }}{% endblock %}
+{% block content %}
+<div class="card auth-card text-center"><div class="card-body p-4">
+  <div class="display-6 fw-semibold text-secondary">{{ code }}</div>
+  <h1 class="h5">{{ name }}</h1><p class="small text-secondary">{{ description }}</p>
+  <a class="btn btn-accent btn-sm" href="{{ url_for('home') }}">Go home</a>
+</div></div>
+{% endblock %}

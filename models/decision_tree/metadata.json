@@ -1,0 +1,51 @@
+{
+  "model_name": "Decision Tree",
+  "group": "Existing",
+  "framework": "sklearn",
+  "model_file": "model.joblib",
+  "input_shape": "(n, n_features)",
+  "n_features": 48,
+  "classes": [
+    "BENIGN",
+    "Bot",
+    "BruteForce",
+    "DDoS",
+    "DoS",
+    "Infiltration",
+    "PortScan",
+    "WebAttack"
+  ],
+  "test_metrics": {
+    "Model": "Decision Tree",
+    "Group": "Existing",
+    "Accuracy": 0.9989345275170285,
+    "Precision_macro": 0.8801383376855669,
+    "Recall_macro": 0.912016574458056,
+    "F1_macro": 0.8941611982938711,
+    "Precision_weighted": 0.999019541998065,
+    "Recall_weighted": 0.9989345275170285,
+    "F1_weighted": 0.9989646927403985,
+    "ROC_AUC_macro_ovr": 0.955880124411568,
+    "Detection_Rate": 0.9988470859509188,
+    "False_Alarm_Rate": 0.001008913679952306,
+    "Train_time_s": 17.6393883228302,
+    "Inference_time_s": 0.040452003479003906
+  },
+  "params": {
+    "ccp_alpha": "0.0",
+    "class_weight": "None",
+    "criterion": "gini",
+    "max_depth": "None",
+    "max_features": "None",
+    "max_leaf_nodes": "None",
+    "min_impurity_decrease": "0.0",
+    "min_samples_leaf": "1",
+    "min_samples_split": "2",
+    "min_weight_fraction_leaf": "0.0",
+    "monotonic_cst": "None",
+    "random_state": "42",
+    "splitter": "best"
+  },
+  "selection_metric": "F1_macro (test)",
+  "random_seed": 42
+}

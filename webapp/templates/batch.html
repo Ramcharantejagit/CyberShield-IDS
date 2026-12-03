@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% block title %}Batch Scan{% endblock %}
+{% block content %}
+<h1 class="h4 fw-semibold">Batch scan of network flows</h1>
+<div class="row g-3">
+  <div class="col-lg-7"><div class="card h-100"><div class="card-body">
+    <form method="post" enctype="multipart/form-data">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label class="form-label" for="file">CICFlowMeter / CIC-IDS2017 CSV file</label>
+      <input class="form-control" type="file" id="file" name="file" accept=".csv" required>
+      <div class="form-text">Up to 100 MB / 500,000 rows. The file needs the 48 model feature columns; leading spaces in headers are fine.
+        If it has a <code>Label</code> (CIC-IDS2017) or <code>Actual_Category</code> column, the app also reports accuracy against it.</div>
+      <button class="btn btn-accent mt-3"><i class="bi bi-upload me-1"></i>Upload and scan</button>
+    </form>
+  </div></div></div>
+  <div class="col-lg-5"><div class="card h-100"><div class="card-body">
+    <h2 class="h6 fw-semibold">No file at hand?</h2>
+    <p class="small text-secondary">Scan the project's 24 real held-out CIC-IDS2017 test flows (3 per category). These flows were never used in training.</p>
+    <form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="use_sample" value="1">
+      <button class="btn btn-outline-primary"><i class="bi bi-database me-1"></i>Scan sample test flows</button></form>
+  </div></div></div>
+</div>
+{% endblock %}

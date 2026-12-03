@@ -1,0 +1,27 @@
+{% extends "base.html" %}{% block title %}{{ 'All Records' if admin_view else 'History' }}{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+  <div><h1 class="h4 fw-semibold mb-0">{{ 'All analysis records' if admin_view else 'My analysis history' }}</h1>
+    <span class="small text-secondary">{{ rows|length }} record(s) · times in UTC</span></div>
+  {% if admin_view %}
+  <form class="d-flex gap-2" method="get">
+    <select class="form-select form-select-sm" name="user" onchange="this.form.submit()" aria-label="Filter by user">
+      <option value="">All users</option>
+      {% for u in users %}<option value="{{ u.id }}" {% if selected_user == u.id %}selected{% endif %}>{{ u.email }}</option>{% endfor %}
+    </select></form>
+  {% endif %}
+</div>
+<div class="card"><div class="table-responsive"><table class="table table-sm table-hover mb-0 align-middle">
+  <thead><tr><th>#</th><th>Time</th>{% if admin_view %}<th>User</th>{% endif %}<th>Type</th><th>Source</th>
+    <th class="text-end">Flows</th><th class="text-end">Attacks</th><th>Top category</th><th class="text-end">Confidence</th><th class="text-end">Accuracy</th><th></th></tr></thead>
+  <tbody>{% for r in rows %}
+    {% set detail = url_for('admin_record_detail', analysis_id=r.id) if admin_view else url_for('history_detail', analysis_id=r.id) %}
+    <tr><td>{{ r.id }}</td><td>{{ r.created_at }}</td>{% if admin_view %}<td>{{ r.user_name }}<div class="small text-secondary">{{ r.user_email }}</div></td>{% endif %}
+      <td>{{ r.mode|capitalize }}</td><td class="text-truncate" style="max-width:260px" title="{{ r.source }}">{{ r.source }}</td>
+      <td class="text-end">{{ "{:,}".format(r.n_flows) }}</td><td class="text-end">{{ "{:,}".format(r.n_attacks) }}</td>
+      <td>{{ r.top_category }}</td><td class="text-end">{{ '%.2f%%'|format(r.confidence*100) if r.confidence is not none else '—' }}</td>
+      <td class="text-end">{{ '%.2f%%'|format(r.accuracy*100) if r.accuracy is not none else '—' }}</td>
+      <td><a class="btn btn-sm btn-outline-primary" href="{{ detail }}">Open</a></td></tr>
+  {% else %}<tr><td colspan="11" class="text-secondary small p-3">No records yet.</td></tr>{% endfor %}</tbody>
+</table></div></div>
+{% endblock %}
